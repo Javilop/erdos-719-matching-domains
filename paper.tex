@@ -1,0 +1,495 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=34mm,right=34mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Matching domains for packing and covering four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.20}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-matching-domains}{\texttt{github.com/Javilop/erdos-719-matching-domains}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\begin{document}
+{\fontsize{20}{25}\selectfont\bfseries\color{ink}
+Matching domains for packing\\and covering four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We give a constructive alternative for a family of four-sets.
+A packing of size $m$ is supplied by independent choices
+of matchings in graphs, each graph having its own fixed
+pair of points. Under a separation condition we either find
+a packing of size $m+1$ or cover the family by at most $3m$
+triples. A member can obstruct all the choices in two graphs
+at once. We account for these obstructions along paths,
+where the last possible collision is excluded by the geometry
+of four-sets. A packing on one common pair admits a direct proof.
+This gives a sufficient condition for the four-set case of a
+conjecture of Aharoni and Zerbib and a partial result on
+Erdős Problem~719.
+
+\sect{1}{The setting}
+Let $\F$ be a finite family of distinct four-sets. A face is a
+triple. Members \emph{touch} if they have a common face,
+including equality. Otherwise they \emph{avoid} each other.
+Write $\nu(\F)$ for the maximum size of a packing, a
+subfamily whose distinct members avoid each other. Let
+$\tau(\F)$ be the minimum number of faces covering the
+members by inclusion.
+
+Aharoni and Zerbib~\cite[Conjecture 1.10]{az} predict
+$\tau(\F)\le 3\nu(\F)$ in this case. The factor is attained by
+all five four-subsets of a five-set. The approach here
+groups several rows of a packing into a single choice. For
+instance, on an even cycle we can change all the even edges
+to all the odd ones together.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\foreach \x/\q in {0/M,5/{M'}}{
+  \node[anchor=east,sea] at (\x-1.42,0) {$\q$};
+  \foreach \i in {0,...,5}{
+    \draw[ink!34] (\x,0) ++({60*\i}:1.15cm) -- ++({60*\i+120}:1.15cm);
+  }
+  \foreach \i in {0,...,5}{
+    \pgfmathtruncatemacro{\parita}{mod(\i+\x,2)}
+    \ifnum\parita=0
+      \draw[sea,ultra thick] (\x,0) ++({60*\i}:1.15cm) -- ++({60*\i+120}:1.15cm);
+    \fi
+  }
+  \foreach \i in {0,...,5}{
+    \fill[ink] (\x,0) ++({60*\i}:1.15cm) circle(2.2pt);
+  }
+}
+\end{tikzpicture}
+
+{\small Two options on the same six points. Adjoin the same pair of\\
+outside points to each selected edge to obtain three four-sets.}
+\end{center}
+
+\newsec{2}{Matchings and separation}
+A \emph{domain} $i$ consists of a two-set $K_i$, a simple graph
+$G_i$ whose vertices lie outside $K_i$, and a finite nonempty list of matchings of
+the same positive size $k_i$ in $G_i$. Each edge occurs in some
+listed matching and is absent from some listed matching.
+Each edge $e$ gives a \emph{row} $K_i\cup e$ in $\F$.
+Rows from different domains avoid one another. We allow
+points in common between domains.
+
+Each matching gives an \emph{option} of $k_i$ rows. Choosing
+one option per domain gives a packing of size
+$m=\sum_i k_i$. Fix one such choice, with matchings $M_i$.
+Take as initial payments the $2m$ faces
+\[
+           K_i\cup\{v\}\qquad (v\in V(M_i)),
+\]
+where $V(M_i)$ denotes the endpoints. Write $\mathcal R$
+for the members still uncovered. A member \emph{blocks} $i$
+if it touches a row in every option of $i$.
+
+An unblocked member immediately gives a larger packing.
+Otherwise every member of $\mathcal R$ blocks one or two
+domains, as proved in Section~3. Call it a \emph{single} or a
+\emph{double}, respectively. Join the two domains of each
+double. In this graph of domains, include isolated vertices.
+A single belongs to the component of its blocked domain.
+
+\heading{Separation condition}
+In each component $C$ require the following.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Every single belonging to $C$ avoids all rows of
+the other domains in $C$.
+\item For any two mutually avoiding singles belonging to
+$C$ and each domain outside $C$, some option of that
+domain avoids both singles.
+\end{enumerate}
+In particular it suffices that every member of $\mathcal R$
+blocks every domain in which it touches a row.
+
+\newsec{3}{Statement and the two positions per row}
+\heading{Theorem}
+Given the data of Section~2, a member of $\mathcal R$ blocking
+no domain gives a packing of size $m+1$. In the other case,
+under the separation condition, one can construct a packing
+of size $m+1$ or a cover of size at most $3m$ in polynomial
+time in the explicit input. In particular, if $m=\nu(\F)$
+and separation holds, then $\tau(\F)\le3m$.
+
+For the first assertion take in each domain an option avoiding
+the given member and add it. This use of independent choices
+is related to Vuong~\cite[Lemma 2.2]{vuong} and to the
+products of single rows in~\cite{prev}. Henceforth suppose
+every residual member blocks a domain.
+
+\heading{One core, even with compulsory edges}
+More generally suppose merely that a maximum packing $M$
+consists of rows with the same core $K$. Write its rows as
+$K\cup e$ with disjoint pairs $e$. After the $2m$ initial payments,
+each remaining member touches just one row. Indeed it contains
+one core point and its three outside points contain a unique
+pair $e$. All members assigned to the same row must touch one
+another, or two could replace that row. They are of the form
+$p+e+z$ with $p\in K$. If they all use the same $p$ pay $p+e$.
+Otherwise both choices of $p$ force the same $z$ throughout
+and one pays $e+z$. Empty lists need no payment. Thus $\tau\le3m$. The rest of the proof
+deals with the stated multi-domain criterion.
+
+\heading{Forcing triples}
+A residual member $T$ blocking $i$ cannot contain both points
+of $K_i$. Touching even one chosen row would then include
+an initial payment. It must contain at least one point of $K_i$,
+so write $T=p+Y$ for $p\in K_i$, where $+$ denotes adjoining a
+point. The triple $Y$ contains an edge of every listed matching.
+We call such a triple \emph{forcing}. Each matching uses exactly
+one edge inside $Y$.
+
+In particular $Y$ is assigned to a unique edge $e$ of $M_i$.
+There are at most two forcing triples assigned to $e$.
+Indeed choose a listed matching omitting $e$. Its edge in $Y$
+must join an endpoint of $e$ to the third point of $Y$. There
+are only two endpoints and the matching uses each at most
+once. This gives at most two \emph{positions} $(i,Y)$ at the
+chosen row of $e$. At a position the only possible members
+are the two choices of $p$ in $p+Y$.
+
+In this proof a string of point symbols denotes their set.
+Every forcing triple induces at least two edges of $G_i$.
+With just two, say $uv,vw$, the point $v$ is matched to $u$
+or $w$ in every option. Hence its only neighbors are $u,w$.
+
+\newsec{4}{A double occupies its two positions alone}
+Call $K_i$ the core of domain $i$. A residual member blocking $i$ uses at least two of its
+faces in rows of $i$, one for each edge in its forcing triple.
+Different domains cannot use the same face. This proves the
+bound of two blocked domains. For a double all four faces
+are used, two in each domain.
+
+\heading{Local description}
+Up to names every double $D$ has the form
+\[
+ \begin{array}{c|c|c|c}
+ D &\text{core}&\text{forcing triple}&\text{edges in the triple}\\ \hline
+ puvw & pP & uvw & uv,\;vw\\
+ puvw & uU & pwv & pw,\;wv
+ \end{array}
+\]
+Indeed in the first domain $i$ the two used faces are $puv,pvw$.
+The two others are $puw,uvw$. The point of the second core
+in $D$ is therefore $u$ or $w$. Exchange $u,w$ if necessary
+to get the display. Denote the second domain by $j$.
+The points $P,U$ are outside $D$. They are distinct, since
+otherwise the two rows on $vw$ would touch.
+
+\heading{Exclusivity}
+Suppose $Puvw$ is also present at the position of $D$ in $i$.
+It touches a row in $j$ through $uvw$. If it is a single,
+this violates the first separation condition. If it is a
+double, its other blocked domain must be $j$, because all
+four faces are used. But in $j$ its triple $Pvw$ cannot
+contain $Pv$ as an edge, since the row $uUPv$ would touch
+$pPuv$. Nor can it contain the edge $Pw$, since the only
+neighbors of $w$ in $j$ are $p,v$. Thus it is not forcing.
+The second position of $D$ is exclusive by the same reasoning.
+
+Consequently any other residual member at a position in
+one of these domains that touches $D$ through that domain
+must use the same core point as $D$ there.
+
+\newsec{5}{A graph on chosen rows}
+Make a multigraph with the $m$ chosen rows as vertices. Each
+double joins the two rows to which its positions are assigned.
+It touches just those two chosen rows. By exclusivity the
+degrees are at most two. Parallel edges cause no difficulty.
+
+Each occupied position without a double carries a nonempty
+list of one or two singles. Its forcing triple covers the list.
+We have $m$ payments left. On a component with $r$ rows
+we allow $r$ payments. A cycle uses one per double. A path
+has $r-1$ doubles and at most two lists, one per unused end
+position. An isolated row counts as a path. With zero or one
+list the bound follows, saving one payment when there is no
+list.
+
+Consider a path with two lists $A,B$ on triples $Y,Z$.
+Write $I$ for the $r-1$ doubles. If two doubles touch, pay
+their common face, one face per other double, and $Y,Z$.
+If $Y=Z$, pay that triple once and one face per double.
+Both costs are at most $r$. Thus assume $I$ is a packing
+and $Y\ne Z$.
+
+\heading{Absorbing an end}
+Put
+\[
+  A_0=\{a\in A:a\text{ avoids all of }I\},\qquad
+  B_0=\{b\in B:b\text{ avoids all of }I\}.
+\]
+Each double touches at most one entry of a given list.
+Indeed the domains of the path lie in one component of
+the graph in Section~2. By separation a single touching the
+double must do so through its own domain, since every face
+of the double belongs to a row of one of its two domains.
+The required core point is fixed.
+
+If $A_0$ is empty, choose for each member of $A$ a double it
+touches. These doubles are distinct. Prescribe their common
+faces with the corresponding members as their payments.
+The remaining doubles each take one payment and $Z$ covers
+$B$. This costs $r$. The case of empty $B_0$ is symmetric.
+
+\newsec{6}{The exchange on a path}
+Now $A_0,B_0$ are both nonempty. If some $a\in A_0$ and
+$b\in B_0$ avoid one another, replace the $r$ rows of the
+path by
+\[
+                          I\cup\{a,b\}.
+\]
+This is a packing of size $r+1$. Within the component of
+domains containing the path, retain all other chosen rows.
+The doubles cannot touch these rows. Each of $a,b$ touches
+only its assigned chosen row there, by separation and the
+unique edge of its forcing triple in the chosen matching.
+In each domain outside the component, take an option
+avoiding $a,b$ together. All four faces of every double on
+the path are already used inside the component, so these
+options also avoid $I$. This gives the claimed packing of
+size $m+1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1cm]
+\definecolor{rust}{HTML}{984827}
+\foreach \x/\q in {0/1,2/2,4/3,6/4}{
+ \node[draw=ink,rounded corners=3pt,fill=ink!4,minimum width=1.3cm,
+ minimum height=0.64cm] at (\x,0.42) {$R_{\q}$};}
+\foreach \x/\q in {1/1,3/2,5/3}{
+ \draw[sea,very thick] (\x-0.46,0.42)--(\x+0.46,0.42);
+ \node[sea] at (\x,0.80) {$D_{\q}$};}
+\foreach \x/\q in {0/a,1.5/D_1,3/D_2,4.5/D_3,6/b}{
+ \node[draw=sea,rounded corners=3pt,fill=sea!5,minimum width=1.3cm,
+ minimum height=0.64cm] at (\x,-0.87) {$\q$};}
+\node[anchor=east,rust,font=\small] at (-0.65,0.42) {remove};
+\node[anchor=east,sea,font=\small] at (-0.65,-0.87) {insert};
+\end{tikzpicture}
+
+{\small The exchange for four rows. Each $D_j$ blocks both adjacent\\
+domains. The end members $a,b$ avoid each other and all $D_j$.}
+\end{center}
+
+Otherwise every member of $A_0$ touches every member of $B_0$.
+A single face covers $A_0\cup B_0$. This is immediate if both
+are singletons. If $A_0$ has both variants $p+Y,P+Y$, any
+member of $B_0$ touching both contains $Y$ or contains
+$p,P$ and two points of $Y$. In the second case it contains
+an initial payment, since $Y$ contains a chosen edge and any
+two of its points meet that edge. The argument is symmetric
+for $B_0$.
+
+\heading{Last two prescriptions}
+Pay the common face of $A_0\cup B_0$. At most one entry
+was discarded from each end. Each discarded entry touches
+a double of $I$. If we can choose distinct doubles for these
+entries, prescribing their payments as in Section~5 finishes
+within $r$. The only remaining possibility is that both
+lists have size two and both discarded entries touch the
+same double $D$ and no other double of $I$.
+
+We exclude this possibility next. The argument uses the
+structure of the positions, including when both ends of a
+path belong to the same domain.
+
+\newsec{7}{Why the last collision is impossible}
+Use the display of Section~4 for $D$. One endpoint is in
+domain $i$ and its discarded entry touches $D$ there, after
+interchanging domains if needed. Its survivor has the form
+\[
+              Pduv\quad\text{or}\quad Pvwd
+\]
+with $d$ outside $D$ and different from $P$. Indeed its triple
+shares $uv$ or $vw$ with the position of $D$, and cannot be
+$uvw$ itself.
+
+\heading{Different domains}
+The other survivor is $Uepw$ or $Uwve$, where $e$ is outside
+$D$ and different from $U$. The two pairs inside $D$ must
+intersect for the survivors to touch. If the pairs have just
+one common point then $\{P,d\}=\{U,e\}$. For the pairs
+$uv,wv$ the first survivor then contains $uUv$ and touches
+a row of $j$. For $vw,pw$ the second contains $pPw$ and
+touches a row of $i$. Both contradict separation. If the
+pairs are both $vw$, neither survivor may contain the other's
+outside core point, by the rows on $vw$. This forces $d=e$,
+contrary to $Y\ne Z$.
+
+\heading{Same domain}
+Here each survivor uses $P$. If both triples share $uv$ with
+$uvw$, each must also use the other edge at $u$ since $v$ has
+only $u,w$ as neighbors. The forcing condition gives $u$ degree
+two and fixes this other edge. That would give $Y=Z$, and
+similarly for $vw$. Thus the survivors are $Pduv,Pvwe$.
+Their contact forces $d=e$.
+
+Now $u,v,w$ each have degree two on the cycle $duvwd$.
+Every option uses $uv,wd$ or $vw,du$, forcing $d$ to have
+degree two as well. Both chosen rows of the cycle are on
+the path, since the two end positions use $duv$ and $vwd$
+and $D$ uses $uvw$. The fourth position, $wdu$, must
+therefore contain a double of $I$ since the path already has
+both end lists. With core point $p$ it touches $D$ through
+$puw$, and with $P$ it touches a survivor. Both are impossible.
+This completes the proof.
+
+\newsec{8}{Paths of arbitrary length}
+Here is an example in which the choice on one path involves
+arbitrarily many domains. Take $s\ge2$ and distinct points
+$x,y$, $a_1,\ldots,a_{s+1}$, $b_0,\ldots,b_s$ and $c_i,d_i$
+for $1\le i\le s$. In domain $i$ use the core $a_i b_i$ and
+the cycle with successive vertices
+\[
+                    b_{i-1},x,y,a_{i+1},c_i,d_i .
+\]
+List its two perfect matchings, choosing the one using $xy$.
+Take all rows and the $s-1$ doubles
+\[
+                     b_i x y a_{i+1}\qquad(1\le i<s).
+\]
+Rows in nonconsecutive domains share at most $x,y$.
+For consecutive domains the shared ground points are
+$b_i,x,y,a_{i+1}$. On these points the first domain can
+contain the triples $b_i xy,b_i y a_{i+1}$ in its rows, the
+second $a_{i+1} b_i x,a_{i+1}xy$. These lists are disjoint.
+
+The rows using $xy$ form the path. At the two ends allow
+any sublists of
+\[
+ \{b_1 b_0 xy,\;a_1 b_0 xy\},\qquad
+ \{a_s xy a_{s+1},\;b_s xy a_{s+1}\}.
+\]
+These are singles and avoid all rows of other domains.
+At each end the first member touches the adjacent double
+and the second avoids all doubles. The exchange of Section~6
+applies if both second members are present. Otherwise the
+packing of $3s$ rows is maximum. To see the upper bound,
+a chosen double costs at least one row in each of its two
+domains, and a chosen end member costs one in its domain.
+For each run of $q$ selected doubles at least $q+1$ domains
+lose a row. At most one end member can be taken per end.
+A gain requires the entire path and both second members.
+
+\heading{Running time} The proof of the theorem is algorithmic. It uses only scans
+of the listed options, two graphs, pair tests on members and
+at most two prescriptions at once. All are polynomial in the
+explicit lists.
+
+\newsec{9}{Consequences for Erdős Problem 719}
+\heading{Corollary}
+For a simple triple system $G$ on $n$ points, take $\F$ to
+consist of the four-sets all of whose faces belong to $G$.
+Suppose each component under touching admits the data of
+the theorem with maximum packing size and separation.
+Then the edges of $G$ admit a partition into single edges and
+complete triple systems on four points with at most
+$\ex_3(n,K_4^{(3)})$ parts.
+
+Indeed packings and covers add across components, giving
+$\tau(\F)\le3\nu(\F)$. Removing a cover leaves a system
+without a tetrahedron. Using each packed tetrahedron as one
+part saves three parts, so the resulting count satisfies
+\[
+ |G|-3\nu(\F)\le |G|-\tau(\F)\le \ex_3(n,K_4^{(3)}).
+\]
+This is the stated case of the problem of Erdős and
+Sauer~\cite{er}. One can also use different sufficient
+conditions on different components.
+
+\heading{Higher ranks}
+The link reduction of Davis and contributors~\cite{link}
+permits the same test for four-set families arising at its
+leaves. For a family of $k$-sets, $k>4$, project the members
+through a point by removing that point. Take a maximum
+packing of size $q$ and a cover of size at most $(k-2)q$
+in the link. Lift the cover by adjoining the point and buy
+the $q$ projected packing members themselves as faces.
+Any packing of uncovered members can be enlarged by the
+$q$ original members. Iterating gives the factor $k-1$ when
+the requisite four-set families pass the test. The partition
+argument then applies in rank $k-1$.
+
+The criterion concerns a specified structure of a packing.
+The example in Section~8 is given as a four-set family.
+For the corollary the test applies to the full family of
+tetrahedra of the given triple system.
+
+\newsec{10}{Implementation and attribution}
+The proof uses no computer enumeration. The repository
+contains the source of the paper, a constructive implementation
+and supplementary checks.
+\begin{center}
+\repo
+\end{center}
+For explicit lists, the code checks the hypotheses and returns
+a packing or a cover. It distinguishes failure of a sufficient
+condition from a mathematical counterexample. The checks
+include the family of Section~8, verification of the returned
+certificates and tests of altered inputs.
+
+The exchange setting is related to the work of Davis and
+contributors~\cite{dc}. The product argument in~\cite{prev}
+uses a single row per option. Here a whole graph matching
+is one option, and the proof uses the bound of two forcing
+triples per chosen edge to control the interactions.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+for research, proof development, testing, coding and writing.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\raggedright
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dc} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{prev} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/59f0085b074d65cf6a99e7754d628c8174ec9879/paper.pdf}{Products of maximum packings of four-sets}, 18 December 2026.
+\bibitem{vuong} N. M. Vuong.
+\href{https://arxiv.org/abs/2612.12882}{A third of the way from 3 to 2:
+An improved upper bound for Tuza's conjecture}.
+arXiv:2612.12882.
+\end{thebibliography}
+\endgroup
+\end{document}

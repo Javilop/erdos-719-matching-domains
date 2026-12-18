@@ -1,0 +1,7 @@
+Two-option tests for a missing edge on 3 to 7 points: 53478.
+Separated pairs of squares: 355 labelled patterns.
+Double tests: 16. Unpaid twin tests correctly rejected: 32.
+Chain variants, 2 to 64 domains: 84 covers, 28 augmentations.
+Shadow-closed variants among the 80 cases through eight domains: 45.
+Nonperfect choices, forcing triangle, crossed endpoints and unblocked member: OK.
+Five malformed or out-of-scope inputs rejected.
