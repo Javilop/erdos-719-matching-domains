@@ -2,7 +2,7 @@
 
 Javi Lopez · 18 December 2026
 
-[Article](paper.pdf) · [LaTeX](paper.tex) · [Constructive algorithm](checks/domains.py) · [Checks](checks/README.md) · [Verification runs](https://github.com/Javilop/erdos-719-matching-domains/actions/workflows/verify.yml) · [Erdős #719](https://www.erdosproblems.com/719)
+[Article](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](LEAN.md) · [Constructive algorithm](checks/domains.py) · [Checks](checks/README.md) · [Verification runs](https://github.com/Javilop/erdos-719-matching-domains/actions/workflows/verify.yml) · [Erdős #719](https://www.erdosproblems.com/719)
 
 Take a finite family of four-sets. A packing uses no triple twice. A cover is a collection of triples meeting every member by inclusion.
 
@@ -12,7 +12,7 @@ Under the separation test in Section 2, the algorithm constructs either a packin
 
 For a maximum packing of the stated form this proves the factor three in the four-set case of Aharoni and Zerbib. Section 9 applies the criterion to the full family of tetrahedra of a triple system, giving a partial result on Erdős #719. An input outside this class gives no conclusion.
 
-The proof is written and does not rely on computer enumeration. The workflow checks the archive hashes, example certificates, local geometry and rejection of altered inputs. These tests are separate from formal verification.
+The proof does not rely on computer enumeration. The [Lean 4 supplement](LEAN.md) formalizes the packing or covering alternative, including the final collision in Section 7, the common-pair case and the restricted decomposition results. The complexity analysis, examples and Python implementation are separate. The Python job checks the archive hashes, example certificates, local geometry and rejection of altered inputs. These tests are separate from formal verification.
 
 ## Reproduction and attribution
 

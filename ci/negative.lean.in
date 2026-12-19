@@ -1,0 +1,62 @@
+import DomLiteral
+
+set_option autoImplicit false
+open Finset Sauer Sauer.Domains
+variable {α ι : Type*} [DecidableEq α] {b : Board α ι} {i j : ι} {d : Deck α}
+variable {X Y Z T U V W P Q R E K : Finset α} {F C L A B I : Family α}
+
+/- C1. A pair occurs at most twice among forcing triples. -/
+example (e : E.card = 2) (x : d.Force X) (y : d.Force Y) (z : d.Force Z)
+    (ex : E ⊆ X) (ey : E ⊆ Y) (ez : E ⊆ Z) :
+    X = Y ∨ X = Z :=
+  Deck.two_positions e x y z ex ey ez
+
+/- C2. The position of a double is exclusive. -/
+example (s : b.Separated) (u : b.Inc i Y T)
+    (v : b.Inc i Y U) (t : b.Double T) : T ≠ U :=
+  Board.exclusive s u v t
+
+/- C3. Section 7. A common discarded double forces identical end triples. -/
+example
+    {S D : Finset α}
+    (sep : b.Separated) (pack : Packed I) (dIn : D ∈ I) (dou : b.Double D)
+    (ey : b.Entry i Y T) (fy : b.Entry i Y U) (ne : T ≠ U)
+    (ez : b.Entry j Z V) (fz : b.Entry j Z S) (diff : V ≠ S)
+    (ty : Touch T D) (tz : Touch V D) (uv : Touch U S)
+    (clear : ∀ R ∈ I, ¬Touch R U)
+    (same : ∀ l, b.Block l D → b.Linked i l)
+    (same' : ∀ l, b.Block l D → b.Linked j l)
+    (sy : b.Slot C i Y) (sz : b.Slot C j Z)
+    (ds : ∀ l, b.Block l D → b.Slot C l ((b.dom l).tail D))
+    (full : ∀ W, b.Slot C i W → W ≠ Y → W ≠ Z →
+      ∃ R ∈ I, b.Inc i W R) : Y ≠ Z :=
+  Board.last_collision sep pack dIn dou ey fy ne ez fz diff ty tz uv clear same same' sy sz ds full
+
+/- C4. An unblocked member yields one extra packed member. -/
+example (h : b.Free T) :
+    ∃ M ⊆ b.fam, Packed M ∧ M.card = b.cost + 2 :=
+  Board.Free.gain h
+
+/- C5. The separation alternative permits three payments per chosen row. -/
+example (s : b.Separated) :
+    (∃ M ⊆ b.fam, Packed M ∧ M.card = b.cost + 1) ∨
+    (∃ L : Family α, Uniform 3 L ∧ L.card ≤ 2*b.cost ∧ Covers b.fam L) :=
+  matching_domains s
+
+/- C6. An arbitrary maximum packing on one common core also works. -/
+example (s : Common K F A) : Pay F (2*A.card) :=
+  one_core s
+
+/- C7. The decomposition has at most the extremal number of parts. -/
+example (n : ℕ) (H : Family (Fin n)) (c : ByComponents (simplices H 3))
+    (h : H.IsUniform 3) : ∃ D : Family (Fin n),
+      H.IsCompleteHypergraphDecomposition 3 D ∧
+        D.card < Hypergraph.cliqueExtremalNumber n 3 4 :=
+  erdos_719_domains n H c h
+
+/- C8. For arbitrary rank, the strategy applies to the actual simplices. -/
+example (n r : ℕ) (H : Family (Fin n)) (q : Route r (simplices H r))
+    (h : H.IsUniform r) : ∃ D : Family (Fin n),
+      H.IsCompleteHypergraphDecomposition r D ∧
+        D.card < Hypergraph.cliqueExtremalNumber n r (r+1) :=
+  erdos_719_domain_route h q
