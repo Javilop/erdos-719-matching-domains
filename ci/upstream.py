@@ -146,6 +146,24 @@ reports = {
     "Sauer.Domains.Deck.touch_edge",
     "Sauer.Domains.Deck.two_positions",
     "Sauer.Domains.Deck.unique",
+    "Sauer.Domains.Paper.Data.alternative",
+    "Sauer.Domains.Paper.Data.blocks",
+    "Sauer.Domains.Paper.Data.cover",
+    "Sauer.Domains.Paper.Data.free",
+    "Sauer.Domains.Paper.Data.friends",
+    "Sauer.Domains.Paper.Data.join",
+    "Sauer.Domains.Paper.Data.maximum_iff",
+    "Sauer.Domains.Paper.Data.paths",
+    "Sauer.Domains.Paper.Data.remains",
+    "Sauer.Domains.Paper.Data.rows",
+    "Sauer.Domains.Paper.Data.separation_iff",
+    "Sauer.Domains.Paper.Data.solo",
+    "Sauer.Domains.Paper.Data.sufficient",
+    "Sauer.Domains.Paper.Data.total",
+    "Sauer.Domains.Paper.adjacent_sym",
+    "Sauer.Domains.Paper.connected_sym",
+    "Sauer.Domains.Paper.erdos_719_on_graphs",
+    "Sauer.Domains.Paper.matching_domains_on_graphs",
     "Sauer.Domains.Pay.add",
     "Sauer.Domains.Pay.restrict",
     "Sauer.Domains.Route.sound",
@@ -232,6 +250,7 @@ def audit(log):
         if not m:
             require(not line.strip(), "Unparsed axiom report: " + line)
             continue
+        require(m[1] not in actual, "Duplicate axiom report for " + m[1])
         actual.add(m[1])
         used = set(m[3].split(", ")) if m[3] else set()
         require(used <= {"propext", "Classical.choice", "Quot.sound"}, line)

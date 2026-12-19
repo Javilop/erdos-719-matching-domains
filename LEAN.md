@@ -1,6 +1,15 @@
 # Matching domains in Lean 4
 
-The [paper](paper.pdf) uses finite families of four-sets, with triples as the covering sets. The statements below live in `Sauer.Domains`. Each symbol names a declaration that can be inspected with `#print` after importing `DomBridge`.
+The [paper](paper.pdf) uses finite families of four-sets, with triples as the covering sets. The statements below live in `Sauer.Domains`. Each symbol names a declaration that can be inspected with `#print` after importing `DomBridge` and `DomRawSimplex`.
+
+## From graphs to the theorem
+
+[DomRawLiteral](formal/DomRawLiteral.lean) contains `Sauer.Domains.Paper.matching_domains_on_graphs`. Its hypotheses are the actual cores, graph vertices and edges, lists of matchings and their sizes, initial choices, and the two clauses of Section 2 in the conditional branch. It takes no internal packing or geometry certificate. It states the unblocked case, the packing-or-cover alternative and the bound at maximum size.
+
+1. [DomRawDefinitions](formal/DomRawDefinitions.lean) defines contact by a common triple and residual membership by avoiding every initial endpoint payment. An edge of the domain graph is witnessed by a residual member blocking exactly two distinct domains. Connectivity is reflexive transitive closure, so isolated domains are included.
+2. [DomRawBoard](formal/DomRawBoard.lean) builds the internal board. `Data.rows` proves that its options use exactly the graph edges. Repeated entries in a list and isolated graph vertices require no extra hypotheses.
+3. [DomRawOffers](formal/DomRawOffers.lean) and [DomRawPaths](formal/DomRawPaths.lean) identify the residuals, blocked domains, singles and connected components in both formulations. In particular `Data.join` proves that two distinct blocked domains exhaust the possibilities. [DomRawSeparation](formal/DomRawSeparation.lean) proves both directions of `Data.separation_iff`.
+4. [DomRawPack](formal/DomRawPack.lean) proves the numerical alternatives. [DomRawSimplex](formal/DomRawSimplex.lean) gives the sufficient test, the equivalence of the maximum-size condition, and `erdos_719_on_graphs` for the tetrahedra of a triple system with the stated data.
 
 ## Main statements
 
@@ -35,4 +44,4 @@ cd ..
 python3 -B ci/negative-lean.py
 ```
 
-The dependency fetch is for a clean directory. It checks out the precise revisions in the manifest. The release includes 56 local Lean files counting the audit module. The axiom check reads 166 reports for the new modules and permits only `propext`, `Classical.choice` and `Quot.sound`. The fresh kernel replay is a separate step. The negative controls first recompile eight unchanged uses of the theorems, then change one premise or conclusion per example. A proof error is required in each changed example. Those tests measure sensitivity of these proofs to the edits. They do not decide whether the altered claims are true.
+The dependency fetch is for a clean directory. It checks out the precise revisions in the manifest. The release includes 64 local Lean files counting the audit module. The axiom check reads 184 reports for the new modules and permits only `propext`, `Classical.choice` and `Quot.sound`. The fresh kernel replay is a separate step. The negative controls first recompile sixteen unchanged uses of the theorems, then change one premise or conclusion per example. A proof error is required in each changed example. Those tests measure sensitivity of these proofs to the edits. They do not decide whether the altered claims are true.

@@ -71,7 +71,7 @@ jobs:
           lake build --wfail | tee ../results/build.txt
           lake env lean -DwarningAsError=true Audit.lean | tee ../results/axioms.txt
           python3 -B ../ci/upstream.py --axioms ../results/axioms.txt
-      - name: Eight edits that must fail in Lean
+      - name: Sixteen edits that must fail in Lean
         run: |
           set -euo pipefail
           python3 -B ci/negative-lean.py | tee results/negative-lean.txt
@@ -90,7 +90,7 @@ jobs:
             echo "Commit $GITHUB_SHA"
             echo "Run $GITHUB_RUN_ID"
             echo
-            echo 'Lean proves the matching-domain alternative, the common-pair case and conditional decompositions. The article gives the complexity analysis and examples.'
+            echo 'Lean proves the matching-domain alternative from explicit graph and matching data, the common-pair case and conditional decompositions. The article gives the complexity analysis and examples.'
             echo '~~~text'
             cat results/statement.txt results/negative-lean.txt results/axioms.txt
             echo '~~~'

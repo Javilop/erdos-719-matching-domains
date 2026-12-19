@@ -12,6 +12,8 @@ Under the separation test in Section 2, the algorithm constructs either a packin
 
 For a maximum packing of the stated form this proves the factor three in the four-set case of Aharoni and Zerbib. Section 9 applies the criterion to the full family of tetrahedra of a triple system, giving a partial result on Erdős #719. An input outside this class gives no conclusion.
 
+[The Lean theorem on graphs](formal/DomRawLiteral.lean) starts with the graph vertices and edges, lists of matchings and initial choices. [The two separation clauses](formal/DomRawDefinitions.lean) use paths in the graph of domains. Lean proves their equivalence to the internal conditions in [both directions](formal/DomRawSeparation.lean).
+
 The proof does not rely on computer enumeration. The [Lean 4 supplement](LEAN.md) formalizes the packing or covering alternative, including the final collision in Section 7, the common-pair case and the restricted decomposition results. The complexity analysis, examples and Python implementation are separate. The Python job checks the archive hashes, example certificates, local geometry and rejection of altered inputs. These tests are separate from formal verification.
 
 ## Reproduction and attribution

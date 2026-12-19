@@ -1,4 +1,5 @@
 import DomBridge
+import DomRawSimplex
 
 #print axioms Sauer.Domains.Deck.omitPair
 #print axioms Sauer.Domains.Deck.unique
@@ -166,3 +167,22 @@ import DomBridge
 #print axioms Sauer.Domains.matching_domains_literal
 #print axioms Sauer.Domains.at_maximum
 #print axioms Sauer.Domains.erdos_719_restricted
+
+#print axioms Sauer.Domains.Paper.Data.rows
+#print axioms Sauer.Domains.Paper.Data.total
+#print axioms Sauer.Domains.Paper.Data.remains
+#print axioms Sauer.Domains.Paper.Data.blocks
+#print axioms Sauer.Domains.Paper.Data.solo
+#print axioms Sauer.Domains.Paper.adjacent_sym
+#print axioms Sauer.Domains.Paper.connected_sym
+#print axioms Sauer.Domains.Paper.Data.join
+#print axioms Sauer.Domains.Paper.Data.paths
+#print axioms Sauer.Domains.Paper.Data.friends
+#print axioms Sauer.Domains.Paper.Data.separation_iff
+#print axioms Sauer.Domains.Paper.Data.free
+#print axioms Sauer.Domains.Paper.Data.alternative
+#print axioms Sauer.Domains.Paper.Data.cover
+#print axioms Sauer.Domains.Paper.matching_domains_on_graphs
+#print axioms Sauer.Domains.Paper.Data.sufficient
+#print axioms Sauer.Domains.Paper.Data.maximum_iff
+#print axioms Sauer.Domains.Paper.erdos_719_on_graphs

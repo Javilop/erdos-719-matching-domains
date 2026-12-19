@@ -1,4 +1,4 @@
-import DomLiteral
+import DomRawSimplex
 
 set_option autoImplicit false
 open Finset Sauer Sauer.Domains
@@ -60,3 +60,54 @@ example (n r : ℕ) (H : Family (Fin n)) (q : Route r (simplices H r))
       H.IsCompleteHypergraphDecomposition r D ∧
         D.card < Hypergraph.cliqueExtremalNumber n r (r+1) :=
   erdos_719_domain_route h q
+
+open Sauer.Domains.Paper
+variable [Fintype ι] {K₀ V₀ : ι → Finset α} {G M : ι → Family α}
+variable {O : ι → List (Family α)} {k : ι → ℕ}
+
+/- C9. Each graph edge gives an available row. -/
+omit [Fintype ι] in
+example (p : Paper.Data F K₀ V₀ G O M k) :
+    (p.domain i).Option T ↔ ∃ e ∈ G i, T = K₀ j ∪ e :=
+  p.rows
+
+/- C10. The residual is exactly what remains after paying the endpoints. -/
+example (p : Paper.Data F K₀ V₀ G O M k) :
+    p.board.Left T ↔ residual F K₀ M U :=
+  p.remains
+
+/- C11. One domain is blocked according to the whole list. -/
+example (p : Paper.Data F K₀ V₀ G O M k) (t : T ∈ F) :
+    p.board.Block i T ↔ blocks K₀ O T j :=
+  p.blocks t
+
+/- C12. Reflexive transitive closure of edges from exact doubles. -/
+example (p : Paper.Data F K₀ V₀ G O M k) :
+    p.board.Linked i j ↔ connected F K₀ O M i i :=
+  p.paths
+
+/- C13. The two separation clauses are equivalent to the internal ones. -/
+example (p : Paper.Data F K₀ V₀ G O M k) :
+    p.board.Separated ↔ separation F K₀ M O M :=
+  p.separation_iff
+
+/- C14. Size of the packing from the graph data. -/
+example (p : Paper.Data F K₀ V₀ G O M k) :
+    p.board.cost = (∑ i, k i) + 1 :=
+  p.total
+
+/- C15. The packing-or-cover theorem on graphs with the original numerical bounds. -/
+example (p : Paper.Data F K₀ V₀ G O M k)
+    (s : (∀ T, residual F K₀ M T → ∃ i, blocks K₀ O T i) → separation F K₀ G O M) :
+    (∃ P ⊆ F, P.card = (∑ i, k i) + 1 ∧
+      ∀ U ∈ P, ∀ V ∈ P, U ≠ V → ∀ X : Finset α, X.card = 3 → X ⊆ U → ¬X ⊆ V) ∨
+    (∃ C : Family α, (∀ X ∈ C, X.card = 3) ∧ C.card ≤ 2 * (∑ i, k i) ∧
+      ∀ T ∈ F, ∃ X ∈ C, X ⊆ T) :=
+  (matching_domains_on_graphs F K₀ V₀ G O M k p.sizes p.pair p.away p.graph p.positive
+    p.picked p.listed p.change p.valid p.apart).2.1 s
+
+/- C16. The maximum packing hypothesis uses actual triples. -/
+example (p : Paper.Data F K₀ V₀ G O M k) :
+    MaximalSize F p.board.rows ↔
+      ∀ P ⊆ F, (∀ U ∈ P, ∀ V ∈ P, U ≠ V → ¬shares U V) → P.card < ∑ i, k i :=
+  p.maximum_iff
